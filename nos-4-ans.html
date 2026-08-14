@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hansky & Lincey — 4 ans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush-bg: #FDF2F4;
+    --rose-deep: #B5697A;
+    --rose-soft: #F3D4DA;
+    --plum-text: #4A2438;
+    --gold-accent: #C9A063;
+    --white: #FFFFFF;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--blush-bg);
+    color: var(--plum-text);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Floating hearts, ambient background ---------- */
+  .hearts-bg{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart{
+    position: absolute;
+    bottom: -10%;
+    font-size: 1.4rem;
+    color: var(--rose-soft);
+    opacity: 0.55;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10%{ opacity: 0.55; }
+    90%{ opacity: 0.4; }
+    100%{ transform: translateY(-115vh) translateX(20px) rotate(25deg); opacity: 0; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .eyebrow{
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--rose-deep);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 0.2s;
+  }
+
+  .names{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    line-height: 1.15;
+    color: var(--plum-text);
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 0.5s;
+  }
+
+  .names .amp{
+    font-family: 'Parisienne', cursive;
+    color: var(--rose-deep);
+    font-size: 1.3em;
+    display: inline-block;
+    margin: 0 0.15em;
+    vertical-align: -0.08em;
+  }
+
+  .since{
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--rose-deep);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 0.9s;
+  }
+
+  /* Signature element: living counter of time together */
+  .counter-wrap{
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 1.2s;
+  }
+
+  .counter-label{
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--rose-deep);
+    margin-bottom: 1rem;
+  }
+
+  .counter{
+    display: flex;
+    gap: clamp(0.8rem, 3vw, 2rem);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .counter-unit{
+    background: var(--white);
+    border: 1px solid var(--rose-soft);
+    border-radius: 14px;
+    padding: 1rem clamp(0.9rem, 3vw, 1.6rem);
+    min-width: 78px;
+    box-shadow: 0 8px 24px -12px rgba(181,105,122,0.35);
+  }
+
+  .counter-number{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    color: var(--rose-deep);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .counter-unit-label{
+    margin-top: 0.35rem;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--plum-text);
+    opacity: 0.7;
+  }
+
+  .scroll-hint{
+    position: absolute;
+    bottom: 2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    opacity: 0.7;
+    animation: bounce 2.2s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn{
+    to{ opacity: 1; }
+  }
+  @keyframes bounce{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(8px); }
+  }
+
+  /* ---------- Section shared ---------- */
+  section{
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem;
+  }
+
+  .section-title{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--plum-text);
+  }
+
+  .section-title .amp{
+    font-family: 'Parisienne', cursive;
+    color: var(--rose-deep);
+    font-style: normal;
+  }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Animation individuelle pour chaque photo : elles apparaissent
+     l'une après l'autre (effet "cascade") au lieu de toutes en même temps.
+     Pour changer le délai entre chaque photo, ajuste les valeurs ci-dessous
+     (en secondes). Pour ajouter le même effet à une 7e photo, 8e, etc.,
+     ajoute une règle ".polaroid:nth-child(7){ transition-delay: 0.7s; }" */
+  .polaroid.reveal{ transition-delay: 0s; }
+  .polaroid.reveal:nth-child(1){ transition-delay: 0.05s; }
+  .polaroid.reveal:nth-child(2){ transition-delay: 0.15s; }
+  .polaroid.reveal:nth-child(3){ transition-delay: 0.25s; }
+  .polaroid.reveal:nth-child(4){ transition-delay: 0.35s; }
+  .polaroid.reveal:nth-child(5){ transition-delay: 0.45s; }
+  .polaroid.reveal:nth-child(6){ transition-delay: 0.55s; }
+
+  /* ---------- Message ---------- */
+  .message-card{
+    background: var(--white);
+    border-radius: 20px;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    box-shadow: 0 20px 50px -25px rgba(181,105,122,0.4);
+    position: relative;
+  }
+
+  .message-card::before{
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: var(--rose-soft);
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+
+  .message-text{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+    line-height: 1.75;
+    color: var(--plum-text);
+    text-align: center;
+    font-style: italic;
+  }
+
+  .message-signature{
+    margin-top: 2rem;
+    text-align: center;
+    font-family: 'Parisienne', cursive;
+    font-size: 1.6rem;
+    color: var(--rose-deep);
+  }
+
+  /* ======================================================
+     ZONE PHOTOS — lis les commentaires ci-dessous
+     ====================================================== */
+
+  .gallery{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.8rem;
+  }
+
+  /* Chaque photo est une "polaroid" : cadre blanc + légère rotation + ombre */
+  .polaroid{
+    background: var(--white);
+    padding: 0.8rem 0.8rem 2.2rem 0.8rem;
+    border-radius: 4px;
+    box-shadow: 0 15px 35px -15px rgba(74,36,56,0.35);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: default;
+  }
+  .polaroid:nth-child(odd){ transform: rotate(-2.5deg); }
+  .polaroid:nth-child(even){ transform: rotate(2deg); }
+
+  .polaroid:hover{
+    transform: rotate(0deg) scale(1.04) translateY(-6px);
+    box-shadow: 0 25px 45px -18px rgba(74,36,56,0.45);
+    z-index: 5;
+  }
+
+  .polaroid .photo-frame{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--rose-soft);
+  }
+
+  .polaroid .photo-frame img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Style du PLACEHOLDER (à supprimer une fois ta photo ajoutée) */
+  .photo-placeholder{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 2px dashed var(--rose-deep);
+    border-radius: 2px;
+    color: var(--rose-deep);
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 1rem;
+    background: repeating-linear-gradient(135deg, var(--rose-soft), var(--rose-soft) 10px, #f7e3e7 10px, #f7e3e7 20px);
+  }
+  .photo-placeholder .plus{
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .polaroid .caption{
+    margin-top: 0.8rem;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--plum-text);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 4rem 1.5rem 5rem;
+  }
+
+  .footer-line{
+    font-family: 'Parisienne', cursive;
+    font-size: 1.8rem;
+    color: var(--rose-deep);
+  }
+
+  .footer-date{
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--plum-text);
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="eyebrow">Ensemble depuis</div>
+  <h1 class="names">Hansky <span class="amp">&amp;</span> Lincey</h1>
+  <div class="since">14 août 2022</div>
+
+  <div class="counter-wrap">
+    <div class="counter-label">Nous en sommes à</div>
+    <div class="counter" id="counter">
+      <div class="counter-unit">
+        <div class="counter-number" id="c-days">0</div>
+        <div class="counter-unit-label">Jours</div>
+      </div>
+      <div class="counter-unit">
+        <div class="counter-number" id="c-hours">0</div>
+        <div class="counter-unit-label">Heures</div>
+      </div>
+      <div class="counter-unit">
+        <div class="counter-number" id="c-min">0</div>
+        <div class="counter-unit-label">Minutes</div>
+      </div>
+      <div class="counter-unit">
+        <div class="counter-number" id="c-sec">0</div>
+        <div class="counter-unit-label">Secondes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Fais défiler ↓</div>
+</section>
+
+<!-- ===================== MESSAGE ===================== -->
+<section>
+  <h2 class="section-title reveal">Pour toi, <span class="amp">mon amour</span></h2>
+  <div class="message-card reveal">
+    <p class="message-text">
+      Quatre ans déjà, et pourtant j'ai encore le souvenir intact du tout premier
+      jour, du 14 août 2022, quand j'ai su que je voulais garder cette histoire
+      avec moi. Depuis, tu es devenue mon évidence : celle qui rend les journées
+      ordinaires plus belles et les moments difficiles plus légers. Merci d'être
+      cette personne à qui je peux tout dire, avec qui je ris le plus fort,
+      et près de qui je me sens vraiment chez moi. Je t'aime aujourd'hui comme
+      au premier jour, et j'ai hâte de continuer à écrire notre histoire avec toi.
+    </p>
+    <div class="message-signature">Hansky</div>
+  </div>
+</section>
+
+<!-- ===================== GALERIE PHOTOS ===================== -->
+<!--
+  ══════════════════════════════════════════════════════════════
+  COMMENT AJOUTER TES PHOTOS (lis-moi attentivement)
+  ══════════════════════════════════════════════════════════════
+
+  1) Mets tes fichiers photo (ex: photo1.jpg, photo2.jpg...) dans le
+     MÊME DOSSIER que ce fichier .html. Ça évite tout problème de chemin.
+
+  2) Pour CHAQUE photo, cherche un bloc <div class="polaroid"> ci-dessous.
+     À l'intérieur, tu verras :
+
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <span class="plus">+</span>
+            Glisse "photo1.jpg" ici
+          </div>
+        </div>
+
+     Remplace TOUT le contenu de .photo-placeholder par une simple balise image :
+
+        <div class="photo-frame">
+          <img src="photo1.jpg" alt="Notre premier rendez-vous">
+        </div>
+
+     (Change juste "photo1.jpg" par le vrai nom de ton fichier.)
+
+  3) La légende sous chaque photo se trouve dans <div class="caption">.
+     Modifie le texte librement (ex: "Notre premier voyage", "Cette soirée-là...").
+
+  4) Pour AJOUTER encore plus de photos : copie-colle un bloc entier
+     <div class="polaroid reveal"> ... </div> (du début à la fin, avec
+     bien la classe "reveal" incluse) juste avant la balise </div> qui
+     ferme <div class="gallery">. La grille s'adapte automatiquement.
+     Pense aussi à ajouter une ligne dans le CSS pour son animation,
+     ex. pour une 7e photo :
+        .polaroid.reveal:nth-child(7){ transition-delay: 0.65s; }
+     (cherche cette section dans le CSS, juste après ".reveal.visible")
+
+  5) Pour SUPPRIMER une photo : supprime tout le bloc <div class="polaroid"> 
+     correspondant.
+
+  ── À PROPOS DES ANIMATIONS DÉJÀ EN PLACE ──
+  - Chaque photo a SA PROPRE animation d'apparition : elles apparaissent
+    en fondu + léger glissement vers le haut, l'une après l'autre en
+    cascade, quand tu scrolles jusqu'à la galerie (voir les règles
+    ".polaroid.reveal:nth-child(...)" dans le CSS, juste après ".reveal.visible").
+  - Chaque photo est aussi légèrement inclinée (effet polaroid) et se
+    redresse au survol de la souris (voir la règle CSS ".polaroid:hover").
+  - Pour DÉSACTIVER l'inclinaison polaroid : supprime les deux règles
+    ".polaroid:nth-child(odd)" et ".polaroid:nth-child(even)" dans le CSS.
+  - Pour AJUSTER la vitesse du fondu au scroll : change "0.8s" dans la
+    règle ".reveal" (CSS) — plus le chiffre est grand, plus c'est lent.
+  - Pour AJUSTER l'écart entre chaque photo dans la cascade : change les
+    valeurs "0.05s", "0.15s", "0.25s"... dans les règles ".polaroid.reveal:nth-child(...)".
+  ══════════════════════════════════════════════════════════════
+-->
+<section>
+  <h2 class="section-title reveal">Nos <span class="amp">souvenirs</span></h2>
+  <div class="gallery">
+
+    <div class="polaroid reveal">
+      <div class="photo-frame">
+        <img src="photo1.webp" alt="Sur la plage, enlacés">
+      </div>
+      <div class="caption">Notre premier souvenir</div>
+    </div>
+
+    <div class="polaroid reveal">
+      <div class="photo-frame">
+        <img src="photo2.jpg" alt="Un moment complice au coucher du soleil">
+      </div>
+      <div class="caption">Un moment que j'aime</div>
+    </div>
+
+    <div class="polaroid reveal">
+      <div class="photo-frame">
+        <img src="photo3.jpg" alt="Un moment complice et léger">
+      </div>
+      <div class="caption">Toi et moi</div>
+    </div>
+
+    <div class="polaroid reveal">
+      <div class="photo-frame">
+        <img src="photo4.jpg" alt="Un tendre baiser">
+      </div>
+      <div class="caption">Un souvenir récent</div>
+    </div>
+
+    <div class="polaroid reveal">
+      <div class="photo-frame">
+        <img src="photo5.jpg" alt="Toujours côte à côte">
+      </div>
+      <div class="caption">Notre plus beau voyage</div>
+    </div>
+
+    <div class="polaroid reveal">
+      <div class="photo-frame">
+        <img src="photo6.jpg" alt="Hansky et Lincey">
+      </div>
+      <div class="caption">Aujourd'hui, avec toi</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-line reveal">Ici depuis 4 ans, et pour longtemps encore.</div>
+  <div class="footer-date">14 août 2022 — 14 août 2026</div>
+</footer>
+
+<script>
+  // ---------- Compteur du temps ensemble ----------
+  const START_DATE = new Date('2022-08-14T00:00:00');
+
+  function updateCounter(){
+    const now = new Date();
+    let diff = Math.max(0, now - START_DATE); // ms
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('c-days').textContent = days.toLocaleString('fr-FR');
+    document.getElementById('c-hours').textContent = hours;
+    document.getElementById('c-min').textContent = minutes;
+    document.getElementById('c-sec').textContent = seconds;
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  // ---------- Petits cœurs flottants en arrière-plan ----------
+  // Pour changer la quantité, modifie HEART_COUNT.
+  // Pour changer la vitesse, modifie les valeurs min/max de "duration".
+  const HEART_COUNT = 14;
+  const heartsContainer = document.getElementById('heartsBg');
+  const symbols = ['♥', '❀'];
+
+  for (let i = 0; i < HEART_COUNT; i++){
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (0.9 + Math.random() * 1.3) + 'rem';
+    const duration = 10 + Math.random() * 12; // secondes
+    el.style.animationDuration = duration + 's';
+    el.style.animationDelay = (Math.random() * duration) + 's';
+    heartsContainer.appendChild(el);
+  }
+
+  // ---------- Apparition au scroll ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
